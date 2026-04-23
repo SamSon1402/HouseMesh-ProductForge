@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HouseMesh ProductForge — Data Product Scaffolder | Kering</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-bright: #f4c430;
+            --gold-dark: #a8842c;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --emerald: #10b981;
+            --bronze: #b87333;
+            --bg-dark: #0a0908;
+            --bg-card: #13110f;
+            --bg-elevated: #1f1c18;
+            --text-primary: #f5f1e8;
+            --text-secondary: #a8a095;
+            --text-muted: #6b655c;
+            --border: #2a2620;
+            --border-gold: #3a3224;
+            --danger: #dc2626;
+            --forge-gradient: linear-gradient(135deg, #d4af37 0%, #b87333 50%, #d4af37 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 0% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 100% 100%, rgba(184, 115, 51, 0.06) 0%, transparent 50%);
+        }
+
+        .header {
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 0.75rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+
+        .header-content {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--forge-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            position: relative;
+            color: #0a0908;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: var(--forge-gradient);
+            border-radius: 14px;
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(8px);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--forge-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-subtitle {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .badge.gold {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .badge.gold::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            margin-right: 5px;
+            animation: goldPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes goldPulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--gold-glow); }
+            50% { opacity: 0.6; box-shadow: 0 0 0 8px transparent; }
+        }
+
+        .main {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            background: var(--forge-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 320px 1fr 360px;
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 1400px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(180deg, rgba(31, 28, 24, 0.6) 0%, transparent 100%);
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-body { padding: 1.25rem; }
+
+        /* Config form */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+            display: block;
+            font-weight: 600;
+        }
+
+        .form-select, .form-input {
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Sora', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .form-select:focus, .form-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.8rem center;
+            padding-right: 2rem;
+        }
+
+        .toggle-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.55rem 0.75rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle:hover {
+            border-color: var(--gold-dark);
+        }
+
+        .toggle.on {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .toggle-label {
+            font-size: 0.78rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toggle-switch {
+            width: 32px;
+            height: 18px;
+            background: var(--border);
+            border-radius: 10px;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: all 0.2s;
+        }
+
+        .toggle.on .toggle-switch {
+            background: var(--gold);
+        }
+
+        .toggle.on .toggle-switch::after {
+            background: #0a0908;
+            left: 16px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--forge-gradient);
+            border: none;
+            border-radius: 10px;
+            color: #0a0908;
+            font-family: 'Sora', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 28px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Terminal */
+        .terminal {
+            background: #050403;
+            border-radius: 12px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.78rem;
+            line-height: 1.6;
+            height: 540px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+        }
+
+        .terminal-header {
+            padding: 0.6rem 1rem;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .terminal-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #ff5f57; }
+        .terminal-dot.yellow { background: #febc2e; }
+        .terminal-dot.green { background: #28c840; }
+
+        .terminal-title {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-left: 0.5rem;
+        }
+
+        .terminal-body {
+            padding: 1rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .term-line { white-space: pre-wrap; }
+        .term-line.cmd { color: var(--gold-bright); }
+        .term-line.ok { color: var(--emerald); }
+        .term-line.info { color: #94a3b8; }
+        .term-line.warn { color: #f59e0b; }
+        .term-line.dim { color: var(--text-muted); }
+        .term-line.hl { color: var(--gold); font-weight: 600; }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 14px;
+            background: var(--gold);
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* File tree */
+        .file-tree {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .tree-node {
+            padding: 0.22rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            animation: treeIn 0.3s ease;
+        }
+
+        @keyframes treeIn {
+            from { opacity: 0; transform: translateX(-8px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .tree-node.folder { color: var(--gold); font-weight: 600; }
+        .tree-node.dbt { color: #f59e0b; }
+        .tree-node.tf { color: #8b5cf6; }
+        .tree-node.airflow { color: #06b6d4; }
+        .tree-node.yaml { color: var(--emerald); }
+        .tree-node.md { color: var(--text-secondary); }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .stat-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .stat-box-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            color: var(--gold);
+        }
+
+        .stat-box-label {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.2rem;
+        }
+
+        /* ADR card */
+        .adr-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--gold);
+            border-radius: 10px;
+            padding: 0.85rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .adr-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--gold);
+        }
+
+        .adr-text {
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Preview tabs */
+        .preview-tabs {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .preview-tab {
+            padding: 0.3rem 0.65rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-family: 'Fira Code', monospace;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .preview-tab.active {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .preview-pane {
+            background: #050403;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.68rem;
+            line-height: 1.5;
+            height: 200px;
+            overflow-y: auto;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+        }
+
+        .code-comment { color: #6b655c; }
+        .code-keyword { color: #c084fc; }
+        .code-string { color: var(--emerald); }
+        .code-key { color: var(--gold); }
+        .code-number { color: #f59e0b; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.3rem; }
+        .toast-title { font-size: 0.85rem; font-weight: 600; }
+        .toast-message { font-size: 0.7rem; color: var(--text-muted); }
+
+        .empty-state {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⚒️</div>
+                <div>
+                    <div class="logo-text">HouseMesh ProductForge</div>
+                    <div class="logo-subtitle">Kering Data & AI Platform</div>
+                </div>
+            </div>
+            <div class="header-badges">
+                <span class="badge gold">● Platform</span>
+                <span class="badge">GCP</span>
+                <span class="badge">BigQuery</span>
+                <span class="badge">dbt</span>
+                <span class="badge">Airflow</span>
+                <span class="badge">Terraform</span>
+                <span class="badge">Data Mesh</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="hero">
+            <h1>⚒️ Scaffold a compliant Data Product in 90 seconds</h1>
+            <p>Self-service bootstrap for every Kering House · Terraform + dbt + Airflow + contracts, inner-sourced from day one</p>
+        </div>
+
+        <div class="workspace">
+            <!-- LEFT: Config -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🎛️ Forge Configuration</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="form-label">Maison</label>
+                        <select class="form-select" id="selHouse">
+                            <option value="gucci">Gucci</option>
+                            <option value="saint-laurent">Saint Laurent</option>
+                            <option value="bottega-veneta">Bottega Veneta</option>
+                            <option value="balenciaga">Balenciaga</option>
+                            <option value="alexander-mcqueen">Alexander McQueen</option>
+                            <option value="brioni">Brioni</option>
+                            <option value="boucheron">Boucheron</option>
+                            <option value="pomellato">Pomellato</option>
+                            <option value="kering-eyewear">Kering Eyewear</option>
+                            <option value="kering-beaute">Kering Beauté</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Data Domain</label>
+                        <select class="form-select" id="selDomain">
+                            <option value="client">Client</option>
+                            <option value="sales">Sales</option>
+                            <option value="stock">Stock</option>
+                            <option value="supply-chain">Supply Chain</option>
+                            <option value="merchandising">Merchandising</option>
+                            <option value="finance">Finance</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" class="form-input" id="prodName" value="client-360" placeholder="e.g. client-360">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Platform Modules</label>
+                        <div class="toggle-group">
+                            <div class="toggle on" data-mod="bq">
+                                <span class="toggle-label">🗄️ BigQuery datasets</span>
+                                <div class="toggle-switch"></div>
+                            </div>
+                            <div class="toggle on" data-mod="dbt">
+                                <span class="toggle-label">🔧 dbt project</span>
+                                <div class="toggle-switch"></div>
+                            </div>
+                            <div class="toggle on" data-mod="airflow">
+                                <span class="toggle-label">🌀 Airflow DAG</span>
+                                <div class="toggle-switch"></div>
+                            </div>
+                            <div class="toggle on" data-mod="contract">
+                                <span class="toggle-label">📜 Data Contract YAML</span>
+                                <div class="toggle-switch"></div>
+                            </div>
+                            <div class="toggle on" data-mod="dataplex">
+                                <span class="toggle-label">🏷️ Dataplex tags</span>
+                                <div class="toggle-switch"></div>
+                            </div>
+                            <div class="toggle" data-mod="pubsub">
+                                <span class="toggle-label">📡 Pub/Sub streaming</span>
+                                <div class="toggle-switch"></div>
+                            </div>
+                            <div class="toggle" data-mod="dataflow">
+                                <span class="toggle-label">⚡ Dataflow pipeline</span>
+                                <div class="toggle-switch"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" id="generateBtn" onclick="runForge()">
+                        ⚒️ Forge Data Product
+                    </button>
+                </div>
+            </div>
+
+            <!-- CENTER: Terminal -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">💻 Forge Console</h3>
+                    <span style="font-size: 0.7rem; color: var(--text-muted); font-family: 'Fira Code';" id="forgeStatus">idle</span>
+                </div>
+                <div class="card-body">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                            <div class="terminal-title">forge@kering-data-platform: ~/housemesh</div>
+                        </div>
+                        <div class="terminal-body" id="terminalBody">
+                            <div class="term-line dim"># HouseMesh ProductForge v2.3.1</div>
+                            <div class="term-line dim"># Configure on the left and press "Forge Data Product"</div>
+                            <div class="term-line dim"># The scaffolder enforces Kering Data & AI Platform ADRs by default</div>
+                            <div class="term-line"></div>
+                            <div class="term-line cmd">forge@kering-data-platform:~$ <span class="cursor"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-box-value" id="statFiles">0</div>
+                            <div class="stat-box-label">Files</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-box-value" id="statTf">0</div>
+                            <div class="stat-box-label">TF Resources</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-box-value" id="statModels">0</div>
+                            <div class="stat-box-label">dbt Models</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-box-value" id="statTime">0s</div>
+                            <div class="stat-box-label">Elapsed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Tree + preview + ADRs -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📁 Generated Files</h3>
+                        <span style="font-size: 0.65rem; color: var(--text-muted);" id="treeCount">0 files</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="file-tree" id="fileTree">
+                            <div class="empty-state">No files yet · forge something ⚒️</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">👁️ File Preview</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="preview-tabs" id="previewTabs">
+                            <div class="preview-tab active" data-tab="tf">main.tf</div>
+                            <div class="preview-tab" data-tab="dbt">schema.yml</div>
+                            <div class="preview-tab" data-tab="dag">dag.py</div>
+                            <div class="preview-tab" data-tab="contract">contract.yaml</div>
+                        </div>
+                        <div class="preview-pane" id="previewPane">Run the forge to generate files…</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📘 Enforced ADRs</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="adr-card">
+                            <div class="adr-title">ADR-007 · Domain-scoped IAM</div>
+                            <div class="adr-text">Each Data Product gets its own service account with least-privilege access to source datasets.</div>
+                        </div>
+                        <div class="adr-card">
+                            <div class="adr-title">ADR-012 · Dataplex lake binding</div>
+                            <div class="adr-text">All BQ datasets automatically tagged with maison + domain + sensitivity for Data Catalog discovery.</div>
+                        </div>
+                        <div class="adr-card">
+                            <div class="adr-title">ADR-019 · Inner-sourcing-ready</div>
+                            <div class="adr-text">dbt project exposes reusable macros + a public README template so any Maison can adopt the pattern.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <div>
+            <div class="toast-title" id="toastTitle">Forged!</div>
+            <div class="toast-message" id="toastMessage">Data Product ready to deploy</div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle modules
+        document.querySelectorAll('.toggle').forEach(t => {
+            t.addEventListener('click', () => t.classList.toggle('on'));
+        });
+
+        // Tabs
+        const previewContent = {};
+        document.querySelectorAll('.preview-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.preview-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderPreview(tab.dataset.tab);
+            });
+        });
+
+        function renderPreview(tab) {
+            const pane = document.getElementById('previewPane');
+            pane.innerHTML = previewContent[tab] || 'Run the forge to generate files…';
+        }
+
+        function highlight(code, lang) {
+            let s = code;
+            if (lang === 'hcl' || lang === 'yaml') {
+                s = s.replace(/(#.*$)/gm, '<span class="code-comment">$1</span>');
+                s = s.replace(/("[^"]*")/g, '<span class="code-string">$1</span>');
+                s = s.replace(/\b(resource|module|variable|provider|locals|output)\b/g, '<span class="code-keyword">$1</span>');
+                s = s.replace(/^([ \t]*)([a-z_][a-z0-9_-]*)(:)/gim, '$1<span class="code-key">$2</span>$3');
+                s = s.replace(/\b(\d+)\b/g, '<span class="code-number">$1</span>');
+            } else if (lang === 'python') {
+                s = s.replace(/(#.*$)/gm, '<span class="code-comment">$1</span>');
+                s = s.replace(/("[^"]*"|'[^']*')/g, '<span class="code-string">$1</span>');
+                s = s.replace(/\b(from|import|def|with|as|return|if)\b/g, '<span class="code-keyword">$1</span>');
+            }
+            return s;
+        }
+
+        function buildPreviews(house, domain, product) {
+            const ns = `${house}_${domain}`.replace(/-/g, '_');
+            const tf = `# ADR-007 · Domain-scoped IAM + ADR-012 · Dataplex binding
+module "${product.replace(/-/g, '_')}" {
+  source  = "kering/housemesh/data-product"
+  version = "2.3.1"
+
+  maison       = "${house}"
+  domain       = "${domain}"
+  product_name = "${product}"
+
+  bq_datasets = {
+    raw    = "bq_${ns}_${product.replace(/-/g, '_')}_raw"
+    staging = "bq_${ns}_${product.replace(/-/g, '_')}_stg"
+    marts   = "bq_${ns}_${product.replace(/-/g, '_')}_mart"
+  }
+
+  dataplex_lake   = "kering-${domain}-lake"
+  dataplex_zone   = "curated"
+  iac_service_acc = "sa-${ns}-${product}@prj-kering-data.iam"
+
+  labels = {
+    cost_center = "data-mesh"
+    owner_chapter = "${domain}-chapter"
+    data_product_version = "0.1.0"
+  }
+}`;
+
+            const yml = `# Data contract for ${house}/${domain}/${product}
+version: 2
+sources:
+  - name: ${ns}
+    database: prj-kering-data-${domain}
+    schema: bq_${ns}_${product.replace(/-/g, '_')}_raw
+    tables:
+      - name: customer_events
+        description: "Raw event stream from ${house} ${domain} pipeline"
+        columns:
+          - name: customer_id
+            description: "Global Kering customer id"
+            tests:
+              - not_null
+              - unique
+          - name: event_ts
+            tests:
+              - not_null
+          - name: loyalty_tier
+            tests:
+              - accepted_values:
+                  values: ['bronze', 'silver', 'gold', 'platinum', 'vic']`;
+
+            const dag = `# Auto-generated Airflow DAG · HouseMesh ProductForge
+from airflow import DAG
+from airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator
+from airflow.providers.google.cloud.transfers.gcs_to_bigquery import GCSToBigQueryOperator
+from cosmos import DbtTaskGroup, ProjectConfig
+from datetime import datetime
+
+with DAG(
+    dag_id="${ns}_${product.replace(/-/g, '_')}",
+    start_date=datetime(2026, 1, 1),
+    schedule="0 */6 * * *",
+    catchup=False,
+    tags=["maison:${house}", "domain:${domain}", "platform:housemesh"],
+) as dag:
+
+    ingest = GCSToBigQueryOperator(
+        task_id="ingest_raw",
+        bucket="gcs-kering-${ns}-raw",
+        destination_project_dataset_table="bq_${ns}_${product.replace(/-/g, '_')}_raw.events",
+    )
+
+    transform = DbtTaskGroup(
+        group_id="dbt_transform",
+        project_config=ProjectConfig("/opt/dbt/${ns}_${product.replace(/-/g, '_')}"),
+    )
+
+    ingest >> transform`;
+
+            const contract = `# Kering Data Contract · v1
+apiVersion: datacontract.com/v1
+kind: DataContract
+metadata:
+  id: ${ns}-${product}-v1
+  maison: ${house}
+  domain: ${domain}
+  owner_chapter: ${domain}-chapter
+  inner_source: true
+spec:
+  schema:
+    - field: customer_id
+      type: STRING
+      pii: true
+      required: true
+    - field: loyalty_tier
+      type: STRING
+      enum: [bronze, silver, gold, platinum, vic]
+    - field: event_ts
+      type: TIMESTAMP
+      required: true
+  sla:
+    freshness_minutes: 60
+    availability_pct: 99.5
+  consumers:
+    - group-analytics
+    - vic-detection
+    - retail-ops-dashboard`;
+
+            previewContent.tf = highlight(tf, 'hcl');
+            previewContent.dbt = highlight(yml, 'yaml');
+            previewContent.dag = highlight(dag, 'python');
+            previewContent.contract = highlight(contract, 'yaml');
+        }
+
+        function termLine(html, cls = '') {
+            const body = document.getElementById('terminalBody');
+            const cursor = body.querySelector('.cursor')?.parentElement;
+            if (cursor) cursor.remove();
+            const line = document.createElement('div');
+            line.className = 'term-line ' + cls;
+            line.innerHTML = html;
+            body.appendChild(line);
+            body.scrollTop = body.scrollHeight;
+        }
+
+        function termCursor() {
+            const body = document.getElementById('terminalBody');
+            const line = document.createElement('div');
+            line.className = 'term-line cmd';
+            line.innerHTML = 'forge@kering-data-platform:~$ <span class="cursor"></span>';
+            body.appendChild(line);
+            body.scrollTop = body.scrollHeight;
+        }
+
+        function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+        async function runForge() {
+            const btn = document.getElementById('generateBtn');
+            if (btn.disabled) return;
+            btn.disabled = true;
+
+            // Reset
+            document.getElementById('terminalBody').innerHTML = '';
+            document.getElementById('fileTree').innerHTML = '';
+            document.getElementById('statFiles').textContent = '0';
+            document.getElementById('statTf').textContent = '0';
+            document.getElementById('statModels').textContent = '0';
+            document.getElementById('statTime').textContent = '0s';
+            document.getElementById('forgeStatus').textContent = 'running…';
+
+            const house = document.getElementById('selHouse').value;
+            const domain = document.getElementById('selDomain').value;
+            const product = document.getElementById('prodName').value || 'unnamed';
+            const mods = {};
+            document.querySelectorAll('.toggle').forEach(t => {
+                mods[t.dataset.mod] = t.classList.contains('on');
+            });
+
+            const startTime = Date.now();
+            const timeInt = setInterval(() => {
+                const s = ((Date.now() - startTime) / 1000).toFixed(1);
+                document.getElementById('statTime').textContent = s + 's';
+            }, 100);
+
+            buildPreviews(house, domain, product);
+            renderPreview('tf');
+
+            termLine(`$ forge init <span class="hl">${house}/${domain}/${product}</span>`, 'cmd');
+            await delay(400);
+            termLine(`✓ Loaded ADRs from kering-platform-adrs@main`, 'ok');
+            await delay(300);
+            termLine(`✓ Validated product name against domain registry`, 'ok');
+            await delay(200);
+            termLine(`✓ Resolved owner chapter: <span class="hl">${domain}-chapter</span>`, 'ok');
+            await delay(400);
+            termLine('');
+            termLine(`→ Phase 1/4: <span class="hl">Infrastructure (Terraform)</span>`, 'info');
+            await delay(300);
+
+            const tree = document.getElementById('fileTree');
+            tree.innerHTML = '';
+            let files = 0, tf = 0, models = 0;
+
+            const addNode = (name, cls, indent = 0) => {
+                const n = document.createElement('div');
+                n.className = 'tree-node ' + cls;
+                n.style.paddingLeft = (indent * 14) + 'px';
+                n.innerHTML = (cls === 'folder' ? '📂' : cls === 'tf' ? '🟣' : cls === 'dbt' ? '🟡' : cls === 'airflow' ? '🔵' : cls === 'yaml' ? '🟢' : '📄') + ' ' + name;
+                tree.appendChild(n);
+                files++;
+                document.getElementById('statFiles').textContent = files;
+                document.getElementById('treeCount').textContent = files + ' files';
+            };
+
+            addNode(`${house}-${domain}-${product}/`, 'folder', 0);
+
+            if (mods.bq) {
+                addNode('infra/', 'folder', 1);
+                await delay(150);
+                const tfFiles = ['main.tf', 'datasets.tf', 'iam.tf', 'dataplex.tf', 'outputs.tf', 'variables.tf'];
+                for (const f of tfFiles) {
+                    addNode(f, 'tf', 2);
+                    tf += Math.floor(2 + Math.random() * 4);
+                    document.getElementById('statTf').textContent = tf;
+                    termLine(`  <span class="dim">create</span> infra/${f}`, 'info');
+                    await delay(100);
+                }
+            }
+
+            if (mods.dataplex) {
+                termLine(`  ✓ Bound to Dataplex lake <span class="hl">kering-${domain}-lake</span>`, 'ok');
+                await delay(250);
+            }
+
+            if (mods.dbt) {
+                termLine('');
+                termLine(`→ Phase 2/4: <span class="hl">Transformations (dbt)</span>`, 'info');
+                addNode('dbt/', 'folder', 1);
+                addNode('dbt_project.yml', 'yaml', 2);
+                addNode('profiles.yml', 'yaml', 2);
+                addNode('models/', 'folder', 2);
+                const layers = ['staging', 'intermediate', 'marts'];
+                const modelsPerLayer = { staging: 4, intermediate: 3, marts: 3 };
+                for (const layer of layers) {
+                    addNode(layer + '/', 'folder', 3);
+                    for (let i = 0; i < modelsPerLayer[layer]; i++) {
+                        const name = layer === 'staging' ? `stg_${product.replace(/-/g, '_')}_${['events', 'customers', 'orders', 'items'][i]}.sql`
+                                    : layer === 'intermediate' ? `int_${product.replace(/-/g, '_')}_${['enriched', 'joined', 'flagged'][i]}.sql`
+                                    : `fct_${product.replace(/-/g, '_')}_${['daily', 'lifetime', 'cohort'][i]}.sql`;
+                        addNode(name, 'dbt', 4);
+                        models++;
+                        document.getElementById('statModels').textContent = models;
+                        termLine(`  <span class="dim">create</span> dbt/models/${layer}/${name}`, 'info');
+                        await delay(80);
+                    }
+                }
+                addNode('schema.yml', 'yaml', 3);
+                addNode('tests/', 'folder', 2);
+                addNode('test_contract_compliance.sql', 'dbt', 3);
+                termLine(`  ✓ Generated <span class="hl">${models}</span> dbt models across 3 layers`, 'ok');
+                await delay(200);
+            }
+
+            if (mods.airflow) {
+                termLine('');
+                termLine(`→ Phase 3/4: <span class="hl">Orchestration (Airflow)</span>`, 'info');
+                addNode('airflow/', 'folder', 1);
+                addNode(`dag_${house.replace(/-/g, '_')}_${domain}_${product.replace(/-/g, '_')}.py`, 'airflow', 2);
+                addNode('operators/', 'folder', 2);
+                addNode('contract_validator.py', 'airflow', 3);
+                addNode('finops_tagger.py', 'airflow', 3);
+                termLine(`  <span class="dim">create</span> airflow/dag_${house}_${domain}_${product}.py`, 'info');
+                await delay(150);
+                termLine(`  ✓ DAG tagged with maison + domain + cost_center`, 'ok');
+                await delay(200);
+            }
+
+            if (mods.pubsub) {
+                termLine(`  ✓ Pub/Sub topic + subscription provisioned`, 'ok');
+                tf += 4;
+                document.getElementById('statTf').textContent = tf;
+                await delay(200);
+            }
+
+            if (mods.dataflow) {
+                addNode('dataflow/', 'folder', 1);
+                addNode('streaming_pipeline.py', 'airflow', 2);
+                termLine(`  ✓ Dataflow streaming template registered`, 'ok');
+                tf += 3;
+                document.getElementById('statTf').textContent = tf;
+                await delay(250);
+            }
+
+            if (mods.contract) {
+                termLine('');
+                termLine(`→ Phase 4/4: <span class="hl">Governance (Contracts + ADRs)</span>`, 'info');
+                addNode('contracts/', 'folder', 1);
+                addNode('data_contract.yaml', 'yaml', 2);
+                addNode('consumers.yaml', 'yaml', 2);
+                addNode('README.md', 'md', 1);
+                addNode('ADR_COMPLIANCE.md', 'md', 1);
+                termLine(`  <span class="dim">create</span> contracts/data_contract.yaml`, 'info');
+                await delay(150);
+                termLine(`  ✓ Registered with Kering Data Catalog`, 'ok');
+                await delay(200);
+                termLine(`  ✓ Opened PR #${Math.floor(1000 + Math.random() * 9000)} on <span class="hl">inner-source/catalog-registry</span>`, 'ok');
+                await delay(200);
+            }
+
+            termLine('');
+            termLine(`<span class="hl">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>`, 'ok');
+            termLine(`✅ Data Product <span class="hl">${house}/${domain}/${product}</span> forged successfully`, 'ok');
+            termLine(`   ${files} files · ${tf} Terraform resources · ${models} dbt models`, 'ok');
+            termLine(`   Ready for <span class="hl">terraform apply</span> & PR review`, 'ok');
+            termLine('');
+            termCursor();
+
+            clearInterval(timeInt);
+            document.getElementById('forgeStatus').textContent = '✓ complete';
+            btn.disabled = false;
+
+            showToast('⚒️ Forged!', `${house}/${domain}/${product} ready to deploy`);
+        }
+
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+    </script>
+</body>
+</html>
